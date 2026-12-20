@@ -1,85 +1,440 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>English Spur Free WhatsApp Group</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            text-align: center;
-            background-color: #f4f4f9;
-            margin: 0;
-            padding: 25px; /* পেজের প্যাডিং বাড়ানো হয়েছে */
-        }
-        .container {
-            max-width: 900px; /* কন্টেইনারের সাইজ বড় করা হয়েছে */
-            margin: auto;
-            background: white;
-            padding: 10px; /* কন্টেইনারের ভিতরের স্পেস বাড়ানো হয়েছে */
-            border-radius: 15px;
-            box-shadow: 0 0 20px rgba(0,0,0,0.1);
-        }
-        h1 { color: #25D366; }
-        .qr-wrapper {
-            margin: 10px 0; /* কিউআর কোডের উপরের ও নিচের স্পেস বাড়ানো হয়েছে */
-            padding: 10px;
-            border: 1px solid #eee;
-            border-radius: 10px;
-        }
-        .qr-image {
-            width: 300px; /* কিউআর কোডের সাইজ বড় করা হয়েছে */
-            height: 300px;
-        }
-        .btn {
-            display: inline-block;
-            margin-top: 30px;
-            padding: 15px 30px;
-            background-color: #25D366;
-            color: white;
-            text-decoration: none;
-            border-radius: 8px;
-            font-weight: bold;
-            font-size: 18px;
-        }
-        .home-btn {
-            display: inline-block;
-            margin-top: 20px;
-            padding: 10px 20px;
-            background-color: #333;
-            color: white;
-            text-decoration: none;
-            border-radius: 5px;
-        }
-        footer {
-            margin-top: 60px;
-            font-size: 14px;
-            color: #777;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#064e3b">
+  <title>English Spur Institute | ফ্রি WhatsApp কমিউনিটি গ্রুপ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #059669;
+      --primary-dark: #064e3b;
+      --primary-deep: #022c22;
+      --mint-bright: #86efac;
+      --gold: #f59e0b;
+      --wa: #16a34a;
+      --wa-bright: #22c55e;
+      --ink: #0f241d;
+      --muted: #50665e;
+      --line: #d6e8df;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      min-height: 100vh;
+      font-family: "Hind Siliguri", "Inter", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(880px 460px at 10% -5%, rgba(16,185,129,.18), transparent 62%),
+        radial-gradient(740px 440px at 92% 6%, rgba(245,158,11,.14), transparent 58%),
+        radial-gradient(700px 420px at 50% 95%, rgba(34,197,94,.12), transparent 65%),
+        linear-gradient(180deg, #ecfdf5 0%, #f5fbf8 45%, #f4f7f9 100%);
+      display: flex;
+      flex-direction: column;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    /* ================= STICKY TOP BAR ================= */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(2,44,34,.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(134,239,172,.22);
+      box-shadow: 0 6px 24px rgba(2,44,34,.16);
+    }
+    .topbar-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+    .radar-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #4ade80;
+      box-shadow: 0 0 0 0 rgba(74,222,128,.75);
+      animation: radarPulse 1.8s infinite;
+      flex-shrink: 0;
+    }
+    @keyframes radarPulse {
+      0% { box-shadow: 0 0 0 0 rgba(74,222,128,.75); }
+      70% { box-shadow: 0 0 0 9px rgba(74,222,128,0); }
+      100% { box-shadow: 0 0 0 0 rgba(74,222,128,0); }
+    }
+    .brand-name {
+      font-family: "Inter", sans-serif;
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: .8px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      background: linear-gradient(90deg, #ffffff 0%, #86efac 38%, #fde68a 70%, #ffffff 100%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shimmer 5s linear infinite;
+    }
+    @keyframes shimmer {
+      0% { background-position: 0% center; }
+      100% { background-position: 220% center; }
+    }
+    .top-back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #065f46, #047857);
+      border: 1px solid rgba(134,239,172,.45);
+      color: #ecfdf5;
+      font-size: 12.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: all .2s ease;
+      flex-shrink: 0;
+    }
+    .top-back-btn:hover {
+      background: var(--mint-bright);
+      color: #052e16;
+      border-color: var(--mint-bright);
+      transform: translateY(-1px);
+    }
+
+    /* ================= MAIN ================= */
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 32px 18px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card {
+      width: 100%;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(2,44,34,.11);
+      position: relative;
+    }
+    .card-stripe {
+      height: 5px;
+      background: linear-gradient(90deg, #059669, #22c55e, #f59e0b, #0891b2, #059669);
+      background-size: 240% 100%;
+      animation: stripeMove 8s linear infinite;
+    }
+    @keyframes stripeMove {
+      0% { background-position: 0% 0%; }
+      100% { background-position: 240% 0%; }
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 0;
+      align-items: stretch;
+    }
+
+    .info-pane {
+      padding: 40px 38px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: left;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #dcfce7, #fef3c7);
+      border: 1px solid #86efac;
+      color: #064e3b;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .eyebrow .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #16a34a;
+    }
+    h1 {
+      font-family: "Anek Bangla", "Hind Siliguri", sans-serif;
+      font-size: clamp(27px, 4vw, 38px);
+      font-weight: 800;
+      line-height: 1.22;
+      color: var(--primary-deep);
+      margin-bottom: 14px;
+    }
+    h1 span {
+      background: linear-gradient(90deg, #059669, #16a34a);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .lead {
+      font-size: 15.5px;
+      line-height: 1.72;
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+    .lead b { color: var(--primary-dark); }
+
+    .perks {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 26px;
+    }
+    .perk {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 11px 13px;
+      border-radius: 13px;
+      background: #f4fbf7;
+      border: 1px solid #d5ebe0;
+      font-size: 13px;
+      font-weight: 600;
+      color: #163d30;
+    }
+    .perk i {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #10b981, #047857);
+      color: #fff;
+      font-style: normal;
+      font-size: 11px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+    .btn-join {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 14px 26px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #065f46, #16a34a);
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 700;
+      box-shadow: 0 12px 26px rgba(22,163,74,.3);
+      transition: all .2s ease;
+    }
+    .btn-join:hover {
+      background: var(--mint-bright);
+      color: #052e16;
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(134,239,172,.45);
+    }
+    .btn-home {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 14px 20px;
+      border-radius: 14px;
+      background: #eaf6f0;
+      border: 1.5px solid #b9decc;
+      color: var(--primary-dark);
+      font-size: 14.5px;
+      font-weight: 700;
+      transition: all .2s ease;
+    }
+    .btn-home:hover {
+      background: var(--mint-bright);
+      color: #052e16;
+      border-color: #4ade80;
+      transform: translateY(-2px);
+    }
+
+    /* ================= QR PANE ================= */
+    .qr-pane {
+      padding: 36px 28px;
+      background:
+        radial-gradient(circle at top, rgba(251,191,36,.18), transparent 60%),
+        linear-gradient(160deg, #022c22 0%, #064e3b 52%, #0f766e 100%);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+    }
+    .qr-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: .5px;
+      color: #fef08a;
+      background: rgba(255,255,255,.1);
+      border: 1px solid rgba(253,224,71,.35);
+      padding: 5px 13px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    .qr-frame {
+      background: #ffffff;
+      padding: 14px;
+      border-radius: 22px;
+      box-shadow: 0 20px 44px rgba(0,0,0,.32), 0 0 0 4px rgba(134,239,172,.35);
+      margin-bottom: 18px;
+      width: min(100%, 268px);
+    }
+    .qr-image {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: contain;
+      display: block;
+      border-radius: 12px;
+    }
+    .qr-fallback {
+      display: none;
+      padding: 34px 14px;
+      color: #064e3b;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+    .qr-note {
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: #d1fae5;
+      max-width: 280px;
+    }
+    .qr-note b { color: #fde68a; }
+
+    /* ================= FOOTER ================= */
+    footer {
+      text-align: center;
+      padding: 20px 16px 28px;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.85;
+    }
+    footer strong { color: var(--primary-deep); font-weight: 800; }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 780px) {
+      .card-grid { grid-template-columns: 1fr; }
+      .info-pane { padding: 28px 22px; text-align: center; align-items: center; }
+      .eyebrow { margin-left: auto; margin-right: auto; }
+      .perks { width: 100%; text-align: left; }
+      .cta-row { width: 100%; justify-content: center; }
+      .qr-pane { padding: 30px 20px; }
+    }
+    @media (max-width: 520px) {
+      main { padding: 18px 12px 26px; }
+      .brand-name { font-size: 11.5px; letter-spacing: .4px; }
+      .top-back-btn { padding: 7px 11px; font-size: 11.5px; }
+      .perks { grid-template-columns: 1fr; }
+      .btn-join, .btn-home { width: 100%; }
+      .qr-frame { width: min(100%, 236px); }
+    }
+  </style>
 </head>
 <body>
-    <div class="container">
-        <h1>আমাদের ফ্রি কমিউনিটি হোয়াটসঅ্যাপ গ্রুপে যোগ দিন</h1>
-        <p>ইংলিশ স্পার এর ফ্রি কমিউনিটি হোয়াটসঅ্যাপ গ্রুপে নিয়মিত ইংরেজি শেখা ও চর্চা করার জন্য <b>আজই যুক্ত হোন।</b></p>
-        
-        <div class="qr-wrapper">
-            <!-- এখানে আপনার কিউআর কোড ইমেজের ফাইল নেম দিন -->
-            <img src="whqr.png" alt="WhatsApp QR Code" class="qr-image">
-            <p>এই অনলাইন কমিউনিটি গ্রুপে যোগ দিতে <b>হোয়াটসঅ্যাপ ক্যামেরা</b> ব্যবহার করে 👆 উপরে দেওয়া কিউআর (QR) কোডটি স্ক্যান করুন।</p>
-<p>অথবা, নিচে 👇 দেওয়া <b> "গ্রুপে জয়েন করুন" </b> বাটন এ ক্লিক করুন </p>
-        </div>
-    
-        <!-- এখানে আপনার হোয়াটসঅ্যাপ গ্রুপের লিঙ্ক দিন -->
-        <a href="https://chat.whatsapp.com/CJezw76N1PF79kQQIN7wYk" class="btn" target="_blank">গ্রুপে জয়েন করুন</a>
-        <br>
-        <a href="https://english-spur.github.io/English-Spur/" class="home-btn">হোম পেজে ফিরে যান</a>
-    </div>
 
-    <footer>
-        &copy; 2026 ENGLISH SPUR ONLINE ENGLISH TRAINING ACADEMY.<br>
-        ALL RIGHTS RESERVED.<br>
-        CREATED BY: SHOVAN KAPRI
-    </footer>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="https://english-spur.github.io/ENGLISH-SPUR-INSTITUTE/?skipSplash=1#home">
+        <span class="radar-dot" aria-hidden="true"></span>
+        <span class="brand-name">ENGLISH SPUR INSTITUTE</span>
+      </a>
+      <a class="top-back-btn" href="https://english-spur.github.io/ENGLISH-SPUR-INSTITUTE/?skipSplash=1#home">← হোম পেজে ফিরুন</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="card" aria-label="Free WhatsApp Community Group">
+      <div class="card-stripe"></div>
+      <div class="card-grid">
+
+        <div class="info-pane">
+          <div class="eyebrow"><span class="dot"></span> ফ্রি লার্নিং কমিউনিটি · FREE</div>
+          <h1>আমাদের <span>ফ্রি WhatsApp কমিউনিটি</span> গ্রুপে যোগ দিন</h1>
+          <p class="lead">
+            <b>ইংলিশ স্পার ইনস্টিটিউট</b>-এর ফ্রি কমিউনিটি WhatsApp গ্রুপে নিয়মিত ইংরেজি শেখা, দৈনন্দিন চর্চা এবং দরকারি আপডেট পেতে <b>আজই যুক্ত হোন।</b>
+          </p>
+
+          <div class="perks">
+            <div class="perk"><i>✓</i> ডেইলি স্পোকেন টিপস</div>
+            <div class="perk"><i>✓</i> নতুন ভোকাবুলারি ও প্র্যাকটিস</div>
+            <div class="perk"><i>✓</i> ফ্রি ওয়ার্কশপ ও ক্লাস আপডেট</div>
+            <div class="perk"><i>✓</i> সম্পূর্ণ বিনামূল্যে জয়েন করুন</div>
+          </div>
+
+          <div class="cta-row">
+            <a href="https://chat.whatsapp.com/CJezw76N1PF79kQQIN7wYk" class="btn-join" target="_blank" rel="noopener">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.47 0 .11 5.36.11 11.95c0 2.11.55 4.17 1.6 5.99L0 24l6.24-1.64a11.9 11.9 0 0 0 5.82 1.49h.01c6.59 0 11.95-5.36 11.95-11.95 0-3.19-1.24-6.19-3.5-8.42ZM12.07 21.8h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.7.97.99-3.61-.23-.37a9.84 9.84 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 6.99 2.9a9.82 9.82 0 0 1 2.9 6.99c0 5.45-4.44 9.85-9.94 9.85Zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>
+              গ্রুপে জয়েন করুন
+            </a>
+            <a href="https://english-spur.github.io/ENGLISH-SPUR-INSTITUTE/?skipSplash=1#home" class="btn-home">← হোম পেজে ফিরে যান</a>
+          </div>
+        </div>
+
+        <div class="qr-pane">
+          <div class="qr-label">📱 SCAN TO JOIN</div>
+          <div class="qr-frame">
+            <img src="whqr.png" alt="English Spur Institute WhatsApp Community QR Code" class="qr-image" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+            <div class="qr-fallback">QR কোড দেখাতে <code>whqr.png</code> ফাইলটি এই পেজের পাশেই রাখুন।</div>
+          </div>
+          <p class="qr-note">
+            <b>হোয়াটসঅ্যাপ ক্যামেরা</b> দিয়ে উপরের QR কোডটি স্ক্যান করুন, অথবা পাশের <b>“গ্রুপে জয়েন করুন”</b> বাটনে ক্লিক করুন।
+          </p>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>© 2026 ENGLISH SPUR INSTITUTE</strong><br>
+    ALL RIGHTS RESERVED · CREATED BY: SOVAN KAPRI
+  </footer>
+
 </body>
 </html>
